@@ -1,0 +1,12 @@
+# backend/requirements.txt
+
+flask
+flask-cors
+langchain
+langgraph
+langchain_groq
+langchain_community
+sentence-transformers
+faiss-cpu
+rank_bm25
+numpy

@@ -1,0 +1,30 @@
+<div class="chatbot-container">
+  <aside class="problems-list">
+    <h3>Problemes existants</h3>
+    <ul>
+      <li *ngFor="let p of problems" (click)="selectProblem(p.Probleme)">
+        {{ p.Probleme }}
+      </li>
+    </ul>
+  </aside>
+
+  <main class="chat-interface">
+    <div class="chat-messages" #scrollMe>
+      <div *ngFor="let msg of messages" class="message" [ngClass]="{'user-message': msg.isUser, 'bot-message': !msg.isUser}">
+        <div class="message-content">{{ msg.text }}</div>
+      </div>
+       <div *ngIf="isLoading" class="message bot-message">
+        <div class="message-content typing-indicator">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <textarea [(ngModel)]="userInput" 
+                (keydown.enter)="sendMessage($event)" 
+                placeholder="Posez votre question ici..."
+                rows="3"></textarea>
+      <button (click)="sendMessage($event)" [disabled]="isLoading || !userInput.trim()">Envoyer</button>
+    </div>
+  </main>
+</div>

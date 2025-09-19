@@ -1,0 +1,39 @@
+<div class="manage-container">
+  <h1>Gestion de la Base de Connaissances</h1>
+
+  <div class="toolbar">
+    <input type="text" [(ngModel)]="searchTerm" placeholder="Rechercher un Probleme ou une solution..." class="search-bar">
+    <button class="add-btn" (click)="openForm()">+ Ajouter un Probleme</button>
+  </div>
+
+  <div *ngIf="showForm" class="form-card">
+    <h2>{{ currentProblem.id ? 'Modifier le Probleme' : 'Ajouter un nouveau Probleme' }}</h2>
+    <form (ngSubmit)="saveProblem()">
+      <div class="form-group">
+        <label for="probleme">Probleme</label>
+        <input id="probleme" type="text" [(ngModel)]="currentProblem.Probleme" name="probleme" required>
+      </div>
+      <div class="form-group">
+        <label for="solution">Solution</label>
+        <textarea id="solution" [(ngModel)]="currentProblem.Solution" name="solution" required rows="5"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="save-btn">Enregistrer</button>
+        <button type="button" class="cancel-btn" (click)="closeForm()">Annuler</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="kb-list">
+    <div *ngFor="let p of filteredProblems" class="kb-item">
+      <div class="item-content">
+        <strong>{{ p.Probleme }}</strong>
+        <p>{{ p.Solution }}</p>
+      </div>
+      <div class="item-actions">
+        <button class="edit-btn" (click)="editProblem(p)">Modifier</button>
+        <button class="delete-btn" (click)="deleteProblem(p.id!)">Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>
